@@ -1,0 +1,66 @@
+/* ASCII animation layer. Colours come from the theme variables in index.html. */
+
+:root { --mono-art: Consolas, Menlo, 'DejaVu Sans Mono', monospace; }
+
+.hero { position: relative; isolation: isolate; }
+#ascii-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
+  mask-image: linear-gradient(180deg, #000 60%, transparent);
+}
+.hero h1, .hero-subtitle, .hero-meta { filter: drop-shadow(0 0 10px var(--bg)); }
+
+.hero-visual .terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font: 500 11px/1 JetBrains Mono, monospace;
+}
+.terminal-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--border); }
+.terminal-bar span { margin-left: 8px; }
+.ascii-screen { container-type: inline-size; padding: 22px 0; text-align: left; }
+#ascii-map {
+  width: max-content;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-family: var(--mono-art);
+  font-size: 12px;
+  font-size: min(15px, 3.4cqw);
+  line-height: 1.3;
+}
+#ascii-map .m-label { color: var(--text); font-weight: 700; }
+#ascii-map .m-packet { color: var(--green); font-weight: 700; text-shadow: 0 0 8px var(--green); }
+#ascii-map .m-trail { color: var(--green); }
+
+.project-icon.ascii-icon {
+  align-self: flex-start;
+  width: max-content;
+  height: auto;
+  min-height: 58px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  color: var(--accent);
+  font: 700 11px/1.3 var(--mono-art);
+  text-align: left;
+}
+
+.ascii-divider {
+  overflow: hidden;
+  color: var(--accent);
+  opacity: .4;
+  font: 13px/1.4 var(--mono-art);
+  white-space: pre;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
+}
+.ascii-divider + .section { border-top: 0; }

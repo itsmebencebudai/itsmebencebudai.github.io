@@ -1,9 +1,11 @@
-const CACHE = "bence-portfolio-v1";
+const CACHE = "bence-portfolio-v2";
 const CORE = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
   "/assets/app-icon.svg",
+  "/assets/ascii.css",
+  "/assets/ascii.js",
   "/projects/clast/",
   "/projects/systems/",
   "/projects/homelab/",

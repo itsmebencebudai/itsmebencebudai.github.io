@@ -1926,6 +1926,7 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="/assets/ascii.css">
 </head>
 
 <body>
@@ -1968,16 +1969,15 @@
 
   <main id="main">
     <section class="hero" id="top">
+      <canvas id="ascii-field" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hello" data-i18n="hero.hello">Hi, I’m Bence 👋</div>
         <h1>Budai Bence</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">Software Developer building backend systems, automation, and infrastructure</p>
 
-        <div class="hero-visual reveal">
-          <img
-            src="https://github.com/Anmol-Baranwal/Cool-GIFs-For-GitHub/assets/74038190/80728820-e06b-4f96-9c9e-9df46f0cc0a5"
-            alt="Animated developer workspace"
-            fetchpriority="high">
+        <div class="hero-visual reveal" role="img" aria-label="Animated diagram of a homelab: a device connects over Tailscale to a Windows Server host running Pi-hole, Nextcloud, Docker and IIS">
+          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/homelab/map</span></div>
+          <div class="ascii-screen" aria-hidden="true"><pre id="ascii-map"></pre></div>
         </div>
 
         <div class="hero-actions">
@@ -2028,6 +2028,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ascii-divider" aria-hidden="true"></div>
 
     <section class="section" id="about">
       <div class="container">
@@ -2119,6 +2121,8 @@
       </div>
     </section>
 
+
+    <div class="ascii-divider" aria-hidden="true"></div>
 
     <section class="section" id="work">
       <div class="container">
@@ -2250,6 +2254,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ascii-divider" aria-hidden="true"></div>
 
     <section class="section" id="principles">
       <div class="container">
@@ -2939,5 +2945,6 @@
     configureSocials();
     applyLanguage(localStorage.getItem("preferredLang") || "en");
   </script>
+  <script src="/assets/ascii.js"></script>
 </body>
 </html>
