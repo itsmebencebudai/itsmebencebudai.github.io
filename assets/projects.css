@@ -1,0 +1,60 @@
+/* Project pages, on top of site.css. */
+.page main { padding-top: calc(var(--bar) + 7vh); padding-bottom: 110px; }
+.page h1 { font-size: clamp(46px, 9.4vw, 132px); }
+.page .lede { max-width: 24em; margin-top: 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; color: var(--soft); }
+.facts a { color: var(--accent); font-weight: 600; }
+.page section { padding-top: 110px; }
+.page section > p, .side p { max-width: 36em; margin-top: 16px; color: var(--soft); }
+.page h2 { font-size: clamp(28px, 3.6vw, 48px); }
+
+/* a demo: two screens, keys under them, one line saying what just happened */
+.stage { margin-top: 44px; border: 1px solid var(--line); background: var(--bg); }
+.screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.screens pre, .screen { display: flex; justify-content: center; min-width: 0; padding: 28px 14px; overflow: hidden; container-type: inline-size; }
+.screens pre > code, .screen > code { font: 500 min(18px, 3.7cqw)/1.25 var(--art); white-space: pre; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); background: var(--panel); }
+.controls .key, .side .key { background: var(--bg); }
+.controls .key:hover, .side .key:hover, .side .key[aria-pressed="true"], .controls .go { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.controls .go:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+#say { flex: 1 1 260px; min-height: 1.6em; margin: 0 0 0 12px; color: var(--text); }
+
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 56px; align-items: center; }
+.pair .screen { border: 1px solid var(--line); background: var(--bg); }
+.side .keys { margin-top: 24px; }
+.steps { display: grid; gap: 8px; margin-top: 24px; justify-items: start; }
+.steps .key { min-height: 44px; font-size: 13px; }
+.code { margin-top: 28px; padding: 22px 24px; overflow-x: auto; border: 1px solid var(--line); background: var(--panel); font: 500 15px/1.6 var(--art); }
+.table { margin-top: 32px; border-top: 1px solid var(--line); }
+.table div { display: grid; grid-template-columns: 9em 1fr; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.table dt { color: var(--soft); } .table dd { font-weight: 600; }
+
+.next { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 120px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+.next span { color: var(--soft); }
+.next b { font: 700 clamp(24px, 3.4vw, 44px)/1.1 var(--display); font-stretch: 75%; letter-spacing: -.04em; }
+.next:hover b { color: var(--accent); }
+
+/* index: a directory listing with a live preview */
+.browse { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0; margin-top: 48px; border: 1px solid var(--line); background: var(--panel); }
+.browse .screen { align-items: center; padding: 40px 18px; border-left: 1px solid var(--line); background: var(--bg); }
+.listing { display: flex; flex-direction: column; }
+.listing a { flex: 1; display: grid; align-content: center; gap: 4px; padding: 22px 26px; text-decoration: none; }
+.listing a + a { border-top: 1px solid var(--line); }
+.listing b { font: 700 clamp(21px, 2.2vw, 29px)/1.15 var(--display); font-stretch: 75%; letter-spacing: -.03em; }
+.listing span { color: var(--soft); }
+.listing a.on { background: var(--bg); } .listing a.on b, .listing a:hover b { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .screens, .pair, .browse { grid-template-columns: minmax(0, 1fr); }
+  .screens pre + pre { padding-top: 0; }
+  .stage { display: flex; flex-direction: column; }
+  .controls { order: -1; padding: 14px; border-top: 0; border-bottom: 1px solid var(--line); }
+  .pair { gap: 28px; }
+  .browse .screen { order: -1; border-left: 0; border-bottom: 1px solid var(--line); padding: 26px 14px; }
+  .page section { padding-top: 84px; }
+  #say { flex-basis: 100%; margin: 6px 0 0; }
+}
+@media (max-width: 620px) {
+  .table div { grid-template-columns: 6.5em 1fr; }
+  .code { padding: 16px; font-size: 12.5px; }
+}

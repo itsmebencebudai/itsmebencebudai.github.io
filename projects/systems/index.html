@@ -1,6 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>Backend & Workflow Systems — Budai Bence</title><meta name="description" content="High-level case study of backend and workflow systems work."><link rel="stylesheet" href="../project.css"><style>.hero{view-transition-name:project-systems}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Budai Bence</a><a class="back" href="/#work">← Back to featured work</a></div></header>
-<main><div class="wrap"><section class="hero"><div class="eyebrow">Private systems · high-level overview</div><h1>Backend & workflow systems</h1><p>ASP.NET Core applications where backend development, authentication, data, deployment and operational workflows have to work together rather than as separate concerns.</p><div class="meta"><span>C#</span><span>.NET</span><span>ASP.NET Core</span><span>SQL Server</span><span>OAuth / Entra ID</span><span>IIS</span></div></section>
-<section class="grid"><article class="card"><h2>What I work on</h2><p>Web and API systems, admin flows, authentication, SQL-backed workflows, deployment automation and integrations that sometimes cross the boundary into devices or operational processes.</p></article><article class="card"><h2>Engineering focus</h2><p>Predictable deployment, explicit validation, good diagnostics and less repeated manual work for operators and developers.</p></article><article class="card wide"><h2>Typical architecture</h2><div class="flow"><div class="node">Browser / client</div><div class="node">ASP.NET Core</div><div class="node">REST API</div><div class="node">SQL Server</div><div class="node">Ops / automation</div></div></article><article class="card"><h2>Identity & security</h2><p>OAuth, JWT, Microsoft Entra ID and role-aware application behavior, with internal/private details intentionally omitted from this public portfolio.</p></article><article class="card callout"><h2>Public boundary</h2><p>This page stays intentionally high-level. The goal is to explain the engineering shape of the work without exposing private repositories, infrastructure details or internal data.</p></article></section></div></main>
-<footer><div class="wrap">Budai Bence · Backend systems, automation and infrastructure.</div></footer>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/service-worker.js");</script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('preferredTheme')||'auto'</script>
+  <meta name="theme-color" content="#131618" id="theme-color">
+  <title>Internal systems, Budai Bence</title>
+  <meta name="description" content="How a request moves through the internal ASP.NET Core systems Budai Bence works on.">
+  <link rel="canonical" href="https://itsmebencebudai.github.io/projects/systems/">
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/projects.css?v=18">
+</head>
+<body class="page" data-page="systems">
+  <a class="skip" href="#main" data-hu="Ugrás a tartalomhoz">Skip to content</a>
+  <header class="bar">
+    <a class="me" href="/">bence</a>
+    <nav class="tabs" aria-label="Projects"><a href="/projects/"><i>1</i><span data-hu="mind">all</span></a><a href="/projects/clast/"><i>2</i><span>clast</span></a><a href="/projects/systems/" class="active" aria-current="page"><i>3</i><span>systems</span></a><a href="/projects/homelab/"><i>4</i><span>homelab</span></a></nav>
+    <div class="right"><button id="lang-toggle" type="button" aria-label="English / Magyar">HU</button><button id="theme-toggle" type="button" aria-label="Theme"><span class="sun" aria-hidden="true"></span></button></div>
+  </header>
+  <main id="main" class="wrap">
+    <h1 data-hu="Belső rendszerek">Internal systems</h1>
+    <p class="lede" data-hu="Küldj egy kérést, és nézd meg, meddig jut.">Send a request and see how far it gets.</p>
+    <p class="facts"><span>ASP.NET Core</span><span>SQL Server</span><span>Entra ID</span><span>IIS</span></p>
+    <div class="stage" style="view-transition-name:project-systems">
+      <div class="screens" aria-hidden="true"><pre><code id="demo-a"></code></pre><pre><code id="demo-b"></code></pre></div>
+      <div class="controls"><button class="key go" type="button" data-case="ok" data-hu="Jó kérés">Good request</button><button class="key" type="button" data-case="token" data-hu="Lejárt token">Expired token</button><button class="key" type="button" data-case="role" data-hu="Rossz szerepkör">Wrong role</button><button class="key" type="button" data-case="input" data-hu="Hiányzó mező">Missing field</button><p id="say" role="status" data-hu="Válassz egy kérést.">Pick a request.</p></div>
+    </div>
+    <section>
+      <h2 data-hu="Amivel dolgozom">The parts I work with</h2>
+      <p data-hu="Maguk a rendszerek privátak. A fenti bemutató általános példa, nem valamelyik másolata.">The systems themselves are private. The demo above is a general example, not a copy of one.</p>
+      <dl class="table"><div><dt data-hu="Bejelentkezés">Sign-in</dt><dd>OAuth, Microsoft Entra ID, JWT</dd></div><div><dt data-hu="Felület">Pages</dt><dd data-hu="Razor Pages, admin felületek">Razor Pages, admin tools</dd></div><div><dt data-hu="Adat">Data</dt><dd>SQL Server, Entity Framework Core</dd></div><div><dt data-hu="Kiszolgálás">Delivery</dt><dd data-hu="IIS, előtte ARR reverse proxy">IIS behind an ARR reverse proxy</dd></div></dl>
+    </section>
+    <a class="next" href="/projects/homelab/"><span data-hu="Következő projekt">Next project</span><b data-hu="A homelab →">The homelab →</b></a>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Budai Bence</span><a href="/changelog/" data-hu="Változásnapló">Changelog</a><a href="/#work" data-hu="Vissza a főoldalra">Back to the home page</a></div></footer>
+  <script src="/assets/stack.js?v=18"></script>
+  <script src="/assets/work.js?v=18"></script>
+  <script src="/assets/core.js?v=18"></script>
+  <script src="/assets/projects.js?v=18"></script>
+</body>
+</html>

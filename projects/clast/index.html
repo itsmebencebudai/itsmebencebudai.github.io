@@ -1,6 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>CopyLast — Budai Bence</title><meta name="description" content="Case study for CopyLast, a PowerShell 7 utility for copying the previous command and visible output."><link rel="stylesheet" href="../project.css"><style>.hero{view-transition-name:project-clast}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Budai Bence</a><a class="back" href="/#work">← Back to featured work</a></div></header>
-<main><div class="wrap"><section class="hero"><div class="eyebrow">Open source · developer tooling</div><h1>CopyLast / clast</h1><p>A PowerShell 7 utility built around one small but recurring annoyance: getting the previous command together with the output you actually saw, without replacing the native prompt.</p><div class="meta"><span>PowerShell 7+</span><span>Windows</span><span>CLI</span><span>MIT</span><span>No prompt replacement</span></div><div class="actions"><a class="btn primary" href="https://github.com/itsmebencebudai/clast" target="_blank" rel="noopener">View repository ↗</a><a class="btn" href="/#work">Portfolio</a></div></section>
-<section class="grid"><article class="card"><h2>Problem</h2><p>Sharing terminal context is surprisingly awkward when the useful artifact is not just a command, but the exact visible output that followed it.</p></article><article class="card"><h2>Approach</h2><p>CopyLast reads the active PowerShell transcript and extracts the previous command plus the visible output, then provides a clean preview / copy / reset workflow.</p></article><article class="card wide"><h2>Workflow</h2><div class="flow"><div class="node">Run command</div><div class="node">Transcript records</div><div class="node">clast parses</div><div class="node">Preview</div><div class="node">Clipboard</div></div></article><article class="card"><h2>Design priorities</h2><ul><li>Keep the native PowerShell prompt.</li><li>Make the behavior easy to inspect.</li><li>Stay dependency-light.</li><li>Optimize for repeated daily use.</li></ul></article><article class="card callout"><h2>Why it matters</h2><p>It is a small tool, but it represents the kind of engineering I like: remove friction once, then stop paying the same manual cost every day.</p></article></section></div></main>
-<footer><div class="wrap">Budai Bence · Building, automating, learning, repeating.</div></footer>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/service-worker.js");</script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('preferredTheme')||'auto'</script>
+  <meta name="theme-color" content="#131618" id="theme-color">
+  <title>CopyLast, Budai Bence</title>
+  <meta name="description" content="CopyLast copies the previous PowerShell command together with its output. Try it in the page.">
+  <link rel="canonical" href="https://itsmebencebudai.github.io/projects/clast/">
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/projects.css?v=18">
+</head>
+<body class="page" data-page="clast">
+  <a class="skip" href="#main" data-hu="Ugrás a tartalomhoz">Skip to content</a>
+  <header class="bar">
+    <a class="me" href="/">bence</a>
+    <nav class="tabs" aria-label="Projects"><a href="/projects/"><i>1</i><span data-hu="mind">all</span></a><a href="/projects/clast/" class="active" aria-current="page"><i>2</i><span>clast</span></a><a href="/projects/systems/"><i>3</i><span>systems</span></a><a href="/projects/homelab/"><i>4</i><span>homelab</span></a></nav>
+    <div class="right"><button id="lang-toggle" type="button" aria-label="English / Magyar">HU</button><button id="theme-toggle" type="button" aria-label="Theme"><span class="sun" aria-hidden="true"></span></button></div>
+  </header>
+  <main id="main" class="wrap">
+    <h1>clast</h1>
+    <p class="lede" data-hu="Kimásolja az utolsó parancsot és mindent, amit kiírt.">Copies the last command and everything it printed.</p>
+    <p class="facts"><span>PowerShell 7</span><span>MIT</span><span data-hu="egyetlen szkript">one script</span><a href="https://github.com/itsmebencebudai/clast" target="_blank" rel="noopener noreferrer">GitHub →</a></p>
+    <div class="stage" style="view-transition-name:project-clast">
+      <div class="screens" aria-hidden="true"><pre><code id="demo-a"></code></pre><pre><code id="demo-b"></code></pre></div>
+      <div class="controls"><button class="key" type="button" data-run="git status">git status</button><button class="key" type="button" data-run="dotnet build">dotnet build</button><button class="key" type="button" data-run="npm test">npm test</button><button class="key go" type="button" id="do-clast">clast</button><button class="key" type="button" id="do-show">copylast-show</button><p id="say" role="status" data-hu="Futtass valamit, aztán nyomd meg a clast gombot.">Run something, then press clast.</p></div>
+    </div>
+    <section class="pair">
+      <div class="side"><h2 data-hu="Egy parancs megkeresése egy zajos fájlban">Finding one command in a noisy file</h2><p data-hu="A PowerShell mindent fájlba tud írni. A munka az, hogy egy tiszta válasz jöjjön ki belőle.">PowerShell can record everything to a file. The work is getting one clean answer back out.</p><div class="steps"><button class="key" type="button" data-step="1" aria-pressed="true" data-hu="1. Nyers felvétel">1. Raw recording</button><button class="key" type="button" data-step="2" aria-pressed="false" data-hu="2. Színkódok törlése">2. Remove colour codes</button><button class="key" type="button" data-step="3" aria-pressed="false" data-hu="3. Eleje és vége">3. Find start and end</button><button class="key" type="button" data-step="4" aria-pressed="false" data-hu="4. Csak ez marad">4. Keep only that</button></div></div>
+      <pre class="screen" aria-hidden="true"><code id="cut"></code></pre>
+    </section>
+    <section>
+      <h2 data-hu="A javítás, amelyből az 5-ös verzió lett">The fix that became version 5</h2>
+      <p data-hu="A git és a hasonló programok kimenete még hiányozhatott a fájlból, amikor a clast olvasta. Ha a felvétel egy pillanatra leáll, minden a lemezre kerül.">Output from programs like git could still be missing from the file when clast read it. Stopping the recording for a moment forces it to disk.</p>
+      <pre class="code" tabindex="0"><code># Stop-Transcript forces native output such as git.exe,
+# dotnet.exe, npm.exe, etc. to actually reach the file.
+Stop-CopyLastTranscript
+$raw = Get-Content -LiteralPath $state.Transcript -Raw
+...
+# Immediately resume capturing future commands.
+$null = Start-CopyLastTranscript</code></pre>
+    </section>
+    <a class="next" href="/projects/systems/"><span data-hu="Következő projekt">Next project</span><b data-hu="Belső rendszerek →">Internal systems →</b></a>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Budai Bence</span><a href="/changelog/" data-hu="Változásnapló">Changelog</a><a href="/#work" data-hu="Vissza a főoldalra">Back to the home page</a></div></footer>
+  <script src="/assets/stack.js?v=18"></script>
+  <script src="/assets/work.js?v=18"></script>
+  <script src="/assets/core.js?v=18"></script>
+  <script src="/assets/projects.js?v=18"></script>
+</body>
+</html>

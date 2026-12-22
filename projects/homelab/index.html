@@ -1,6 +1,50 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d1117"><title>Homelab — Budai Bence</title><meta name="description" content="Homelab case study covering self-hosting, networking and developer infrastructure."><link rel="stylesheet" href="../project.css"><style>.hero{view-transition-name:project-homelab}</style></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/">Budai Bence</a><a class="back" href="/#work">← Back to featured work</a></div></header>
-<main><div class="wrap"><section class="hero"><div class="eyebrow">Homelab · infrastructure</div><h1>Self-hosted homelab</h1><p>A practical environment for learning the operational side of software: networking, remote access, containers, monitoring, self-hosted services and recovery workflows.</p><div class="meta"><span>Windows</span><span>Linux</span><span>Docker</span><span>Tailscale</span><span>Raspberry Pi</span><span>Pi-hole</span></div></section>
-<section class="grid"><article class="card"><h2>Why I run it</h2><p>It gives me a place to test the parts of software development that disappear in local demos: networking, availability, remote access, persistence, recovery and deployment behavior.</p></article><article class="card"><h2>What lives there</h2><p>Small services, monitoring experiments, remote-access tooling, automation and infrastructure used to support development and personal systems.</p></article><article class="card wide"><h2>System shape</h2><div class="flow"><div class="node">Devices</div><div class="node">Tailscale</div><div class="node">Home network</div><div class="node">Hosts / containers</div><div class="node">Services</div></div></article><article class="card"><h2>What it teaches</h2><p>Failures are different outside a development machine. The homelab is where I get to practice the operational side before it becomes a production problem.</p></article><article class="card callout"><h2>Current direction</h2><p>More repeatable deployment, safer remote administration, better monitoring and tighter integration with developer-agent workflows.</p></article></section></div></main>
-<footer><div class="wrap">Budai Bence · Self-hosting, systems and automation.</div></footer>
-<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/service-worker.js");</script></body></html>
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('preferredTheme')||'auto'</script>
+  <meta name="theme-color" content="#131618" id="theme-color">
+  <title>The homelab, Budai Bence</title>
+  <meta name="description" content="A homelab you can switch off: Windows Server, Raspberry Pi, Pi-hole, Docker and Tailscale.">
+  <link rel="canonical" href="https://itsmebencebudai.github.io/projects/homelab/">
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <link rel="stylesheet" href="/assets/projects.css?v=18">
+</head>
+<body class="page" data-page="homelab">
+  <a class="skip" href="#main" data-hu="Ugrás a tartalomhoz">Skip to content</a>
+  <header class="bar">
+    <a class="me" href="/">bence</a>
+    <nav class="tabs" aria-label="Projects"><a href="/projects/"><i>1</i><span data-hu="mind">all</span></a><a href="/projects/clast/"><i>2</i><span>clast</span></a><a href="/projects/systems/"><i>3</i><span>systems</span></a><a href="/projects/homelab/" class="active" aria-current="page"><i>4</i><span>homelab</span></a></nav>
+    <div class="right"><button id="lang-toggle" type="button" aria-label="English / Magyar">HU</button><button id="theme-toggle" type="button" aria-label="Theme"><span class="sun" aria-hidden="true"></span></button></div>
+  </header>
+  <main id="main" class="wrap">
+    <h1 data-hu="A homelab">The homelab</h1>
+    <p class="lede" data-hu="Saját szerverek otthon. Le is kapcsolhatod őket.">My own servers at home. You can switch them off.</p>
+    <p class="facts"><span>Windows Server</span><span>Raspberry Pi</span><span>Docker</span><span>Tailscale</span></p>
+    <div class="stage" style="view-transition-name:project-homelab">
+      <div class="screens" aria-hidden="true"><pre><code id="demo-a"></code></pre><pre><code id="demo-b"></code></pre></div>
+      <div class="controls"><button class="key go" type="button" id="do-cut" data-hu="Áram le">Cut the power</button><button class="key" type="button" id="do-restore" data-hu="Áram vissza">Power back on</button><p id="say" role="status" data-hu="Minden fut. Egyelőre.">Everything is up. For now.</p></div>
+    </div>
+    <section class="pair">
+      <div class="side"><h2 data-hu="A reklámok a bejáratnál elakadnak">Ads stop at the front door</h2><p data-hu="Minden eszköz a Pi-hole-t kérdezi, hol van egy név. A reklámszerverekre az a válasz, hogy sehol.">Every device asks Pi-hole where a name lives. For ad servers, the answer is nowhere.</p><div class="keys"><button class="key" type="button" data-name="github.com">github.com</button><button class="key" type="button" data-name="doubleclick.net">doubleclick.net</button><button class="key" type="button" data-name="nas.home">nas.home</button></div></div>
+      <pre class="screen" aria-hidden="true"><code id="dns"></code></pre>
+    </section>
+    <section>
+      <h2 data-hu="Mi fut rajta">What runs on it</h2>
+      <dl class="table"><div><dt data-hu="Nevek">Names</dt><dd>Pi-hole</dd></div><div><dt data-hu="Fájlok">Files</dt><dd>Nextcloud</dd></div><div><dt data-hu="Konténerek">Containers</dt><dd>Docker</dd></div><div><dt data-hu="Webalkalmazások">Web apps</dt><dd data-hu="IIS, Windows Serveren">IIS on Windows Server</dd></div><div><dt data-hu="Távoli elérés">Remote access</dt><dd>Tailscale</dd></div></dl>
+      <p class="keys"><a class="key" href="/#apps" data-hu="Alkalmazások, amelyeket hozzá írtam">Apps I built for it</a></p>
+    </section>
+    <a class="next" href="/projects/clast/"><span data-hu="Következő projekt">Next project</span><b data-hu="CopyLast / clast →">CopyLast / clast →</b></a>
+  </main>
+  <footer><div class="wrap"><span>© <span id="year"></span> Budai Bence</span><a href="/changelog/" data-hu="Változásnapló">Changelog</a><a href="/#work" data-hu="Vissza a főoldalra">Back to the home page</a></div></footer>
+  <script src="/assets/stack.js?v=18"></script>
+  <script src="/assets/work.js?v=18"></script>
+  <script src="/assets/core.js?v=18"></script>
+  <script src="/assets/projects.js?v=18"></script>
+</body>
+</html>

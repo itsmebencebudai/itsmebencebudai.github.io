@@ -1,336 +1,176 @@
-/* ASCII animations for the portfolio. No dependencies.
-   One shared loop; anything off-screen is skipped, and
-   prefers-reduced-motion gets a single static frame. */
+/* Turns the 3D scene in scenes.js into coloured characters. No dependencies. */
 (() => {
   'use strict';
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const tasks = [];
+  const FONT = 'Consolas, Menlo, "DejaVu Sans Mono", monospace';
+  const RAMP = " .,:;=+*(){}[]#%&@";
+  const options = { storm: false };
+  const DESK = window.DESK;
+  const canvasBg = document.getElementById('ascii-bg');
+  let paused = reduced.matches, light = false, clock = 0, P = {};
+  const painters = [];
+  const repaint = () => painters.forEach(p => p());
 
-  function addTask(el, interval, draw) {
-    const task = { el, interval, draw, last: 0, frame: 0, visible: false };
-    tasks.push(task);
-    draw(0);
-    new IntersectionObserver(entries => {
-      task.visible = entries[entries.length - 1].isIntersecting;
-    }).observe(el);
-    return task;
+  function readColors() {
+    const css = getComputedStyle(document.documentElement);
+    const hex = name => {
+      let v = css.getPropertyValue(name).trim().slice(1);
+      if (v.length === 3) v = [...v].map(c => c + c).join('');
+      return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16));
+    };
+    const t = document.documentElement.dataset.theme;
+    light = t === 'light' || (t !== 'dark' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
+    P = { bright: hex('--text'), soft: hex('--soft'), accent: hex('--accent'), ok: hex('--ok'), warn: hex('--warn'), steel: hex('--steel') };
+    P.tokens = [P.steel, P.soft, P.ok, P.steel, P.accent, P.warn, P.warn];
   }
 
-  function loop(now) {
-    if (!reduced.matches) {
-      for (const t of tasks) {
-        if (t.visible && now - t.last >= t.interval) {
-          t.last = now;
-          t.draw(++t.frame);
-        }
-      }
-    }
-    requestAnimationFrame(loop);
-  }
+  /* A view turns the scene into one canvas full of characters. */
+  function createView(ctx) {
+    const gpu = DESK.createRenderer();
+    const tint = document.createElement('canvas'), tctx = tint.getContext('2d');
+    let cells = null;
 
-  /* ── page background: a video redrawn as ASCII, frame by frame ──
-     Swap assets/background.mp4 for any clip with a dark background. */
-  function initBackground() {
-    const canvas = document.getElementById('ascii-bg');
-    const button = document.getElementById('bg-toggle');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const small = document.createElement('canvas');
-    const sctx = small.getContext('2d', { willReadFrequently: true });
-    const video = document.createElement('video');
-    video.muted = video.loop = video.playsInline = true;
-
-    const RAMP = " .`:-~=+*csoa%#@";
-    const FPS = 15;
-    const mouse = { x: -1e4, y: -1e4 };
-    let cols = 0, rows = 0, cw = 0, ch = 0, tiers = [], ready = false, last = 0;
-    let paused = reduced.matches;
-
-    function readColors() {
-      const css = getComputedStyle(document.documentElement);
-      const get = name => css.getPropertyValue(name).trim();
-      // Dim to bright, then the glyphs around the cursor.
-      tiers = [[get('--accent'), 0.45], [get('--accent'), 0.85], [get('--accent-strong'), 1], [get('--green'), 1]];
-    }
-
-    function resize() {
-      const w = window.innerWidth, h = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const size = Math.max(9, Math.min(16, w / 130));
-      ctx.font = `600 ${size}px Consolas, Menlo, "DejaVu Sans Mono", monospace`;
+    function render(w, h, size, view, fx) {
+      ctx.font = `700 ${size}px ${FONT}`;
       ctx.textBaseline = 'top';
-      cw = ctx.measureText('M'.repeat(50)).width / 50;
-      ch = size * 1.15;
-      small.width = cols = Math.ceil(w / cw);
-      small.height = rows = Math.ceil(h / ch);
-      paint();
-    }
-
-    function paint() {
-      if (!ready) return;
-      // Cover the viewport, keeping the horizon in view when cropping.
-      const vw = video.videoWidth, vh = video.videoHeight;
-      const scale = Math.max(cols * cw / vw, rows * ch / vh);
-      const sw = cols * cw / scale, sh = rows * ch / scale;
-      sctx.drawImage(video, (vw - sw) / 2, (vh - sh) * 0.25, sw, sh, 0, 0, cols, rows);
-      const px = sctx.getImageData(0, 0, cols, rows).data;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let r = 0; r < rows; r++) {
-        // One string per brightness tier: a few fillText calls per row, not one per glyph.
-        const lines = ['', '', '', ''];
-        for (let c = 0; c < cols; c++) {
-          let v = px[(r * cols + c) * 4] / 255;
-          const near = 1 - Math.hypot(c * cw - mouse.x, r * ch - mouse.y) / 130;
-          if (near > 0) v = Math.min(1, v + near * 0.45);
-          v = Math.max(0, (v - 0.07) / 0.93);
-          const glyph = RAMP[Math.min(RAMP.length - 1, Math.floor(v * RAMP.length))];
-          const tier = near > 0 ? 3 : v < 0.35 ? 0 : v < 0.7 ? 1 : 2;
-          for (let t = 0; t < 4; t++) lines[t] += t === tier ? glyph : ' ';
-        }
-        lines.forEach((line, t) => {
-          if (!line.trim()) return;
-          ctx.fillStyle = tiers[t][0];
-          ctx.globalAlpha = tiers[t][1];
-          ctx.fillText(line, 0, r * ch);
-        });
+      const cw = ctx.measureText('M'.repeat(50)).width / 50, ch = size * 1.12;
+      const cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
+      if (!gpu) return;
+      if (!cells || tint.width !== cols || tint.height !== rows) {
+        tint.width = cols; tint.height = rows;
+        cells = tctx.createImageData(cols, rows);
       }
-    }
+      const px = gpu.sample(cols, rows, cw, ch, view, { time: clock, light, storm: options.storm });
+      const out = cells.data, top = RAMP.length - 1;
 
-    function tick(now) {
-      if (paused) return;
-      if (now - last >= 1000 / FPS) { last = now; paint(); }
-      requestAnimationFrame(tick);
-    }
+      // The monitors do not move with the mouse, so their text sits on the grid.
+      const left = x => Math.ceil((view.x + x * view.unit) / cw - 0.5);
+      const x1 = left(-2.05), x2 = left(1.65);
+      let first = Math.max(0, Math.floor((view.y - 1.45 * view.unit) / ch) - 1);
+      for (let i = 0; i < 4 && px[(first * cols + x1 + 2) * 4 + 3] > 120; i++) first++;
+      const letters = { wide: Math.max(8, left(1.45) - x1), narrow: Math.max(8, left(2.85) - x2), rows: Math.max(4, Math.floor(2 * view.unit / ch)) };
+      const text = DESK.screens(P, letters.wide, letters.narrow, letters.rows);
 
-    function setPaused(value) {
-      paused = value;
-      if (button) button.setAttribute('aria-pressed', String(paused));
-      if (paused) { video.pause(); return; }
-      // Autoplay can be refused (battery saver); the first frame stays up.
-      video.play().catch(() => setPaused(true));
-      requestAnimationFrame(tick);
-    }
+      const lines = [];
+      for (let r = 0; r < rows; r++) {
+        let line = '';
+        for (let c = 0; c < cols; c++) {
+          const o = (r * cols + c) * 4, kind = px[o + 3];
+          let R = px[o], G = px[o + 1], B = px[o + 2], glyph = ' ', ink = 1;
+          if (kind < 120) {
+            const main = kind < 76, row = (main ? text.main : text.side)[r - first], k = c - (main ? x1 : x2);
+            if (row && row.text[k] && row.text[k] !== ' ') { glyph = row.text[k]; [R, G, B] = row.color[k]; }
+          } else {
+            const lum = (R * 0.3 + G * 0.59 + B * 0.11) / 255;
+            const dist = Math.hypot(c * cw - fx.mx, r * ch - fx.my);
+            let value = light ? Math.max(0, 1 - lum * 1.08) : Math.pow(Math.max(0, lum - 0.02), 0.62) * 1.12;
+            if (dist < 130) value += (1 - dist / 130) * value * 0.6;
+            value = Math.min(1, value);
+            glyph = kind < 200 ? (light ? '/' : '|') : RAMP[Math.min(top, Math.round(value * top))];
+            const k = light ? 0.42 : 255 * Math.min(1, 0.3 + value) / Math.max(30, R, G, B);
+            R *= k; G *= k; B *= k;
+            ink = 0.4 + value * 0.7;
+          }
+          line += glyph;
+          out[o] = R; out[o + 1] = G; out[o + 2] = B; out[o + 3] = Math.min(1, ink) * 255;
+        }
+        lines.push(line);
+      }
 
-    // Full strength in the hero, a quiet texture behind the reading sections.
-    function fade() {
-      const p = Math.min(1, window.scrollY / (window.innerHeight * 0.75));
-      canvas.style.opacity = (0.8 - p * 0.66).toFixed(3);
+      // Print each row once in white, then stretch a one-pixel-per-letter
+      // image over the top. "source-in" keeps colour only where there is ink.
+      tctx.putImageData(cells, 0, 0);
+      ctx.fillStyle = '#fff';
+      lines.forEach((line, r) => ctx.fillText(line, 0, r * ch));
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(tint, 0, 0, cols * cw, rows * ch);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.imageSmoothingEnabled = true;
     }
+    return render;
+  }
 
-    readColors();
+  function fit(canvas, ctx, w, h) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  /* ── page background ── */
+  function initBackground() {
+    const ctx = canvasBg.getContext('2d');
+    const render = createView(ctx);
+    const fx = { x: 0, y: 0, mx: -1e4, my: -1e4 };
+    let w = 0, h = 0, tx = 0, ty = 0, skip = 0;
+
+    function paint(moving) {
+      // Behind the reading sections it is nearly invisible: draw it less often.
+      if (moving && canvasBg.style.opacity < 0.2 && ++skip % 4) return;
+      if (moving) { fx.x += (tx - fx.x) * 0.09; fx.y += (ty - fx.y) * 0.09; }
+      const wide = w > 900;
+      const view = wide
+        ? { x: w * 0.735, y: h * 0.56, unit: Math.min(h / 6.9, w / 11.5) }
+        : { x: w * 0.47, y: h * 0.83, unit: Math.min(h / 11, w / 5.9) };
+      view.ex = fx.x; view.ey = fx.y;
+      ctx.clearRect(0, 0, w, h);
+      render(w, h, Math.max(5.5, Math.min(11, w / 165)), view, fx);
+    }
+    function fade() { canvasBg.style.opacity = (1 - Math.min(1, window.scrollY / (h * 0.7)) * 0.9).toFixed(3); }
+    function resize() { w = window.innerWidth; h = window.innerHeight; fit(canvasBg, ctx, w, h); paint(); fade(); }
+
+    painters.push(paint);
     resize();
-    fade();
-    window.addEventListener('resize', () => { resize(); fade(); });
+    window.addEventListener('resize', resize);
     window.addEventListener('scroll', fade, { passive: true });
     window.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; }
+      if (e.pointerType !== 'mouse') return;
+      fx.mx = e.clientX; fx.my = e.clientY;
+      tx = 1 - 2 * e.clientX / w; ty = 1 - 2 * e.clientY / h;
     }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => { mouse.x = mouse.y = -1e4; });
+    document.documentElement.addEventListener('mouseleave', () => { fx.mx = fx.my = -1e4; tx = ty = 0; });
 
-    const retheme = () => { readColors(); paint(); };
-    new MutationObserver(retheme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
-    if (button) button.addEventListener('click', () => setPaused(!paused));
-
-    video.addEventListener('loadeddata', () => {
-      ready = true;
-      setPaused(paused);
-      // A video that never plays has no drawable frame until it seeks.
-      if (paused) video.currentTime = 0.1;
-    }, { once: true });
-    video.addEventListener('seeked', () => { if (paused) paint(); });
-    // Loaded whole as a blob, so looping works on servers without range requests.
-    fetch(canvas.dataset.src)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
-      .then(blob => { video.src = URL.createObjectURL(blob); video.load(); })
-      .catch(() => { if (button) button.hidden = true; });
+    const cmd = document.getElementById('cmd');
+    cmd.addEventListener('input', () => DESK.input(cmd.value));
+    // Capture, so the text is read before the prompt clears it.
+    document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === cmd) DESK.enter(cmd.value.trim()); }, true);
   }
 
-  /* ── architecture section: homelab topology with packets travelling the links ── */
-  function initMap() {
-    const pre = document.getElementById('ascii-map');
-    if (!pre) return;
-
-    const BASE = [
-      '              +--------------+',
-      '              | your device  |',
-      '              +------+-------+',
-      '                     |',
-      '              +------+-------+',
-      '              |  tailscale   |',
-      '              +------+-------+',
-      '                     |',
-      '        +------------+-------------+',
-      '        |      WINDOWS SERVER      |',
-      '        |       homelab host       |',
-      '        +------------+-------------+',
-      '                     |',
-      '     +----------+----+-----+----------+',
-      '     |          |          |          |',
-      '+----+---+ +----+----+ +---+----+ +---+----+',
-      '| pihole | |nextcloud| | docker | |  iis   |',
-      '+--------+ +---------+ +--------+ +--------+'
-    ];
-    const WIDTH = Math.max(...BASE.map(l => l.length));
-
-    // Each route is a list of [column, row] corners.
-    const trunk = [[21, 3], [21, 4]];
-    const toServer = [...trunk, [21, 7], [21, 8]];
-    const routes = [5, 16, 27, 38].map(col =>
-      expand([[21, 12], [21, 13], [col, 13], [col, 14]]));
-    const upper = expand(toServer);
-
-    function expand(corners) {
-      const cells = [];
-      for (let i = 0; i < corners.length - 1; i++) {
-        let [x, y] = corners[i];
-        const [tx, ty] = corners[i + 1];
-        while (x !== tx || y !== ty) {
-          cells.push([x, y]);
-          x += Math.sign(tx - x);
-          y += Math.sign(ty - y);
-        }
-      }
-      cells.push(corners[corners.length - 1]);
-      return cells;
+  /* ── one loop ── */
+  let last = 0, running = false;
+  function tick(now) {
+    if (paused) { running = false; return; }
+    if (!held && now - last >= 1000 / 25) {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now; clock += dt;
+      DESK.step(dt, clock, options.storm);
+      painters.forEach(p => p(true));
     }
-
-    // One full trip: down the trunk, through the server, out to one service.
-    const trips = routes.map(route => [...upper, null, null, ...route]);
-    const PERIOD = 28;
-
-    addTask(pre, 110, frame => {
-      const grid = BASE.map(l => l.padEnd(WIDTH).split('').map(ch => [ch, '']));
-
-      grid.forEach(row => {
-        const line = row.map(c => c[0]).join('');
-        const label = /your device|tailscale|WINDOWS SERVER|pihole|nextcloud|docker|iis/g;
-        let m;
-        while ((m = label.exec(line))) {
-          for (let i = m.index; i < m.index + m[0].length; i++) row[i][1] = 'm-label';
-        }
-      });
-
-      for (let p = 0; p < 4; p++) {
-        const offset = frame + p * (PERIOD / 4);
-        const step = offset % PERIOD;
-        const trip = trips[(Math.floor(offset / PERIOD) + p) % trips.length];
-        [['o', 'm-packet'], ['.', 'm-trail']].forEach(([ch, cls], lag) => {
-          const cell = trip[step - lag];
-          if (cell) grid[cell[1]][cell[0]] = [ch, cls];
-        });
-      }
-
-      pre.innerHTML = grid.map(row => {
-        let html = '', cls = '', run = '';
-        const flush = () => {
-          if (run) html += cls ? `<span class="${cls}">${run}</span>` : run;
-          run = '';
-        };
-        for (const [ch, c] of row) {
-          if (c !== cls) { flush(); cls = c; }
-          run += ch;
-        }
-        flush();
-        return html;
-      }).join('\n');
-    });
+    requestAnimationFrame(tick);
   }
-
-  /* ── project cards: small looping icons ── */
-  const ICONS = {
-    'project-clast': [
-      ['PS>_       ', '           ', '           '],
-      ['PS> clast_ ', '           ', '           '],
-      ['PS> clast  ', ' copying.  ', '           '],
-      ['PS> clast  ', ' copying.. ', '           '],
-      ['PS> clast  ', ' copied ok ', 'PS>_       ']
-    ],
-    'project-systems': [
-      ['[api]     [sql]', '     o----     ', '               '],
-      ['[api]     [sql]', '     --o--     ', '               '],
-      ['[api]     [sql]', '     ----o     ', '               '],
-      ['[api]     [sql]', '     --o--     ', '               ']
-    ],
-    'project-homelab': [
-      ['[::::: o .]', '[::::: . o]', '[::::: o o]'],
-      ['[::::: . o]', '[::::: o .]', '[::::: o .]'],
-      ['[::::: o o]', '[::::: . o]', '[::::: . o]']
-    ]
+  // The theme wave needs every millisecond, so the scene stands still under it.
+  let held = false;
+  function setPaused(value) {
+    paused = value;
+    document.querySelectorAll('[data-pause]').forEach(b => b.setAttribute('aria-pressed', String(paused)));
+    if (!paused && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+  }
+  window.scene = {
+    hold(value) { held = value; },
+    toggle() { setPaused(!paused); return paused; },
+    storm() { options.storm = !options.storm; if (options.storm) setPaused(false); return options.storm; }
   };
 
-  function initIcons() {
-    Object.entries(ICONS).forEach(([id, frames]) => {
-      const icon = document.querySelector(`#${id} .project-icon`);
-      if (!icon) return;
-      const pre = document.createElement('pre');
-      pre.className = 'project-icon ascii-icon';
-      pre.setAttribute('aria-hidden', 'true');
-      icon.replaceWith(pre);
-      addTask(pre, 520, frame => { pre.textContent = frames[frame % frames.length].join('\n'); });
-    });
-  }
+  const retheme = () => { readColors(); repaint(); };
+  new MutationObserver(retheme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 
-  /* ── dividers: scrolling ASCII wave ── */
-  function initDividers() {
-    const PATTERN = "_.~'^'~._.-=-.";
-    document.querySelectorAll('.ascii-divider').forEach(el => {
-      const reps = Math.ceil(600 / PATTERN.length) + 1;
-      const tape = PATTERN.repeat(reps);
-      addTask(el, 140, frame => {
-        const at = frame % PATTERN.length;
-        el.textContent = tape.slice(at, at + 600);
-      });
-    });
-  }
-
-  /* ── headings decode from random glyphs when first scrolled into view ── */
-  function scramble(el) {
-    if (reduced.matches) return;
-    const GLYPHS = '!<>-_\\/[]{}=+*^?#';
-    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    const nodes = [];
-    while (walker.nextNode()) nodes.push([walker.currentNode, walker.currentNode.nodeValue]);
-    const total = nodes.reduce((n, [, text]) => n + text.length, 0);
-    const start = performance.now();
-    const DURATION = 800;
-
-    (function step(now) {
-      // A language switch replaces the text nodes; stop touching the old ones.
-      if (!nodes.every(([node]) => el.contains(node))) return;
-      const done = Math.floor(Math.max(0, now - start) / DURATION * total);
-      let index = 0;
-      for (const [node, text] of nodes) {
-        node.nodeValue = Array.from(text, ch => {
-          const settled = index++ < done || /[\s\u00ad]/.test(ch);
-          return settled ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        }).join('');
-      }
-      if (done < total) requestAnimationFrame(step);
-    })(start);
-  }
-
-  function initScramble() {
-    const seen = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        seen.unobserve(e.target);
-        scramble(e.target);
-      });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.hello, .section-label, .section h2')
-      .forEach(el => seen.observe(el));
-  }
-
+  readColors();
+  const warmUp = () => { for (let i = 0; i < 400; i++) { clock += 0.05; DESK.step(0.05, clock, false); } };
   initBackground();
-  initMap();
-  initIcons();
-  initDividers();
-  initScramble();
-  requestAnimationFrame(loop);
+  document.querySelectorAll('[data-pause]').forEach(b => b.addEventListener('click', window.scene.toggle));
+  setPaused(paused);
+  fetch(canvasBg.dataset.code).then(r => (r.ok ? r.text() : '')).then(text => { DESK.load(text); warmUp(); repaint(); }).catch(() => {});
 })();
