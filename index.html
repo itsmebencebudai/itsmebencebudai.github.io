@@ -1926,13 +1926,14 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="/assets/ascii.css">
+  <link rel="stylesheet" href="/assets/ascii.css?v=3">
 </head>
 
 <body>
 
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="pointer-glow" id="pointer-glow" aria-hidden="true"></div>
+  <canvas id="ascii-bg" data-src="/assets/background.mp4" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="nav-shell">
@@ -1969,17 +1970,12 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <canvas id="ascii-field" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hello" data-i18n="hero.hello">Hi, I’m Bence 👋</div>
         <h1>Budai Bence</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">Software Developer building backend systems, automation, and infrastructure</p>
 
-        <div class="hero-visual reveal" role="img" aria-label="Animated diagram of a homelab: a device connects over Tailscale to a Windows Server host running Pi-hole, Nextcloud, Docker and IIS">
-          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/homelab/map</span></div>
-          <div class="ascii-screen" aria-hidden="true"><pre id="ascii-map"></pre></div>
-        </div>
-
+        <div class="hero-foot">
         <div class="hero-actions">
           <a class="badge-button primary" href="https://github.com/itsmebencebudai" target="_blank" rel="noopener noreferrer">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.22c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.57-.3-5.27-1.29-5.27-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.94 10.94 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.08 0 4.4-2.71 5.38-5.29 5.67.42.36.79 1.07.79 2.15v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
@@ -1993,6 +1989,8 @@
         <div class="hero-meta">
           <span data-i18n="hero.location">Budapest, Hungary</span>
           <span data-i18n="hero.focus">C# · .NET · PowerShell · Infrastructure</span>
+        </div>
+        <button class="bg-toggle" id="bg-toggle" type="button" aria-pressed="false"><span class="pause" data-i18n="bg.pause">[ pause background ]</span><span class="play" data-i18n="bg.play">[ play background ]</span></button>
         </div>
       </div>
     </section>
@@ -2117,6 +2115,10 @@
           <div class="architecture-sidecar">
             <span>Microsoft Entra ID</span><span>IIS / Docker</span><span>GitHub Actions</span><span>Monitoring / Diagnostics</span>
           </div>
+        </div>
+        <div class="hero-visual reveal" role="img" aria-label="Animated diagram of a homelab: a device connects over Tailscale to a Windows Server host running Pi-hole, Nextcloud, Docker and IIS">
+          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/homelab/map</span></div>
+          <div class="ascii-screen" aria-hidden="true"><pre id="ascii-map"></pre></div>
         </div>
       </div>
     </section>
@@ -2300,7 +2302,7 @@
   <footer>
     <div class="container footer-inner">
       <span>© <span id="year"></span> Budai Bence</span>
-      <span><a href="/changelog/" data-i18n="footer.changelog">Changelog</a> · <a href="https://github.com/itsmebencebudai/itsmebencebudai.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">View site source on GitHub</a> <span class="palette-hint">Ctrl K</span></span>
+      <span><a href="/changelog/" data-i18n="footer.changelog">Changelog</a> · <a href="https://github.com/itsmebencebudai/itsmebencebudai.github.io" target="_blank" rel="noopener noreferrer" data-i18n="footer.source">View site source on GitHub</a> · <span data-i18n="footer.footage">Footage: NASA</span> <span class="palette-hint">Ctrl K</span></span>
     </div>
   </footer>
 
@@ -2324,6 +2326,9 @@
         "hero.work": "Featured work",
         "hero.location": "Budapest, Hungary",
         "hero.focus": "C# · .NET · PowerShell · Infrastructure",
+        "bg.pause": "[ pause background ]",
+        "bg.play": "[ play background ]",
+        "footer.footage": "Footage: NASA",
         "about.label": "About me",
         "about.title": "Application development meets operations.",
         "about.lead": "I like following software all the way from API design and data models to deployment, networking and the tools that make the next change easier to ship.",
@@ -2383,6 +2388,9 @@
         "hero.work": "Kiemelt munkák",
         "hero.location": "Budapest, Magyarország",
         "hero.focus": "C# · .NET · PowerShell · Infrastruktúra",
+        "bg.pause": "[ háttér szünet ]",
+        "bg.play": "[ háttér indítása ]",
+        "footer.footage": "Felvétel: NASA",
         "about.label": "Rólam",
         "about.title": "Ahol az alkalmazásfejlesztés találkozik az üzemeltetéssel.",
         "about.lead": "Szeretem a szoftvert az API-tervezéstől és adatmodelltől egészen a deploymentig, hálózatig és a következő módosítást megkönnyítő eszközökig végigkövetni.",
@@ -2945,6 +2953,6 @@
     configureSocials();
     applyLanguage(localStorage.getItem("preferredLang") || "en");
   </script>
-  <script src="/assets/ascii.js"></script>
+  <script src="/assets/ascii.js?v=3"></script>
 </body>
 </html>
