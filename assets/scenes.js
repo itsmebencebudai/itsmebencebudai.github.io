@@ -298,17 +298,29 @@ void main() {
     for (const [type, source] of [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, FRAG]]) {
       const shader = gl.createShader(type);
       gl.shaderSource(shader, source); gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) console.error(gl.getShaderInfoLog(shader));
       gl.attachShader(program, shader);
     }
-    gl.linkProgram(program); gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'a');
-    gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const at = {};
-    'uCell uCenter uEye uUnit uTime uDay uRain uType'.split(' ').forEach(n => { at[n] = gl.getUniformLocation(program, n); });
-    let buffer = null;
+    gl.linkProgram(program);
+    // A first visit compiles for seconds. Any question about the program would
+    // wait for that, so only ask whether it has finished.
+    const parallel = gl.getExtension('KHR_parallel_shader_compile');
+    const asked = performance.now(), at = {};
+    let state = 'compiling', buffer = null;
+    function ready() {
+      if (state !== 'compiling') return state === 'ready';
+      if (parallel ? !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR) : performance.now() - asked < 1500) return false;
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { state = 'failed'; if (!gl.isContextLost()) console.error(gl.getProgramInfoLog(program)); return false; }
+      setup(); state = 'ready';
+      return true;
+    }
+    function setup() {
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'a');
+      gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
+      'uCell uCenter uEye uUnit uTime uDay uRain uType'.split(' ').forEach(n => { at[n] = gl.getUniformLocation(program, n); });
+    }
 
     function draw(cols, rows, cw, ch, view, env) {
       if (canvas.width !== cols || canvas.height !== rows) { canvas.width = cols; canvas.height = rows; }
@@ -320,6 +332,7 @@ void main() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     return {
+      ready,
       /* One pixel per character. Alpha says what the pixel belongs to. */
       sample(cols, rows, cw, ch, view, env) {
         draw(cols, rows, cw, ch, view, env);
@@ -331,8 +344,41 @@ void main() {
     };
   }
 
+  /* The dark scene, photographed once (see STILL). It stands in until the real
+     one has compiled, and for good where there is no WebGL. The picture is
+     opaque: its lower half holds the alpha channel as grey. */
+  const STILL = { left: 12.5, top: 4.7, x: 26, y: 13, cols: 450, rows: 110 };
+  function createStill(url, done) {
+    let data = null, out = null;
+    const image = new Image();
+    image.onload = () => {
+      const c = document.createElement('canvas'), pen = c.getContext('2d', { willReadFrequently: true });
+      c.width = image.width; c.height = image.height;
+      pen.drawImage(image, 0, 0);
+      data = pen.getImageData(0, 0, c.width, c.height).data;
+      done();
+    };
+    image.src = url;
+    const clamp = (v, max) => Math.max(0, Math.min(max, Math.floor(v)));
+    return {
+      ready: () => !!data,
+      sample(cols, rows, cw, ch, view) {
+        if (!out || out.length !== cols * rows * 4) out = new Uint8Array(cols * rows * 4);
+        const across = Array.from({ length: cols }, (_, c) => clamp((((c + 0.5) * cw - view.x) / view.unit + STILL.left) * STILL.x, STILL.cols - 1));
+        for (let r = 0, o = 0; r < rows; r++) {
+          const from = clamp((((r + 0.5) * ch - view.y) / view.unit + STILL.top) * STILL.y, STILL.rows - 1) * STILL.cols;
+          for (let c = 0; c < cols; c++, o += 4) {
+            const i = (from + across[c]) * 4;
+            out[o] = data[i]; out[o + 1] = data[i + 1]; out[o + 2] = data[i + 2]; out[o + 3] = data[i + STILL.cols * STILL.rows * 4];
+          }
+        }
+        return out;
+      }
+    };
+  }
+
   window.DESK = {
-    load, step, screens, createRenderer,
+    STILL, load, step, screens, createRenderer, createStill,
     input(value) { human = now; if (value.length > typed.length) tap = 1; typed = value; },
     enter(value) { human = now; if (value) say('> ' + value, 1); typed = ''; }
   };

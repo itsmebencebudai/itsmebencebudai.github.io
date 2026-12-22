@@ -19,14 +19,14 @@
       if (v.length === 3) v = [...v].map(c => c + c).join('');
       return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16));
     };
-    const t = document.documentElement.dataset.theme;
-    light = t === 'light' || (t !== 'dark' && !window.matchMedia('(prefers-color-scheme: dark)').matches);
+    light = document.documentElement.dataset.theme === 'light';
     P = { bright: hex('--text'), soft: hex('--soft'), accent: hex('--accent'), ok: hex('--ok'), warn: hex('--warn'), steel: hex('--steel') };
     P.tokens = [P.steel, P.soft, P.ok, P.steel, P.accent, P.warn, P.warn];
   }
 
   /* A view turns the scene into one canvas full of characters. */
   function createView(ctx) {
+    const still = DESK.createStill(canvasBg.dataset.still, repaint);
     const gpu = DESK.createRenderer();
     const tint = document.createElement('canvas'), tctx = tint.getContext('2d');
     let cells = null;
@@ -36,12 +36,14 @@
       ctx.textBaseline = 'top';
       const cw = ctx.measureText('M'.repeat(50)).width / 50, ch = size * 1.12;
       const cols = Math.ceil(w / cw), rows = Math.ceil(h / ch);
-      if (!gpu) return;
+      // The still only knows the dark scene. The light one waits for the real thing.
+      const source = gpu && gpu.ready() ? gpu : !light && still.ready() ? still : null;
+      if (!source) return;
       if (!cells || tint.width !== cols || tint.height !== rows) {
         tint.width = cols; tint.height = rows;
         cells = tctx.createImageData(cols, rows);
       }
-      const px = gpu.sample(cols, rows, cw, ch, view, { time: clock, light, storm: options.storm });
+      const px = source.sample(cols, rows, cw, ch, view, { time: clock, light, storm: options.storm });
       const out = cells.data, top = RAMP.length - 1;
 
       // The monitors do not move with the mouse, so their text sits on the grid.
@@ -165,12 +167,13 @@
 
   const retheme = () => { readColors(); repaint(); };
   new MutationObserver(retheme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 
   readColors();
   const warmUp = () => { for (let i = 0; i < 400; i++) { clock += 0.05; DESK.step(0.05, clock, false); } };
   initBackground();
   document.querySelectorAll('[data-pause]').forEach(b => b.addEventListener('click', window.scene.toggle));
   setPaused(paused);
+  // A paused page has no loop to notice that the scene has finished compiling.
+  if (paused) { let tries = 0; const timer = setInterval(() => { repaint(); if (++tries > 20) clearInterval(timer); }, 500); }
   fetch(canvasBg.dataset.code).then(r => (r.ok ? r.text() : '')).then(text => { DESK.load(text); warmUp(); repaint(); }).catch(() => {});
 })();

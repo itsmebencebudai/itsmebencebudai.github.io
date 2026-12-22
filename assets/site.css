@@ -8,13 +8,6 @@
   --art: Consolas, Menlo, 'DejaVu Sans Mono', monospace;
   --bar: 44px;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #959fa8; --panel: #a3acb5; --line: #737d87; --text: #0a0d10; --soft: #1b2127;
-    --accent: #65050d; --on-accent: #fff; --ok: #04331a; --warn: #3d2400; --steel: #1a222d;
-  }
-}
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #959fa8; --panel: #a3acb5; --line: #737d87; --text: #0a0d10; --soft: #1b2127;

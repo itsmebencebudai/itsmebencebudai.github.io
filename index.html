@@ -1,25 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.dataset.theme=localStorage.getItem('preferredTheme')||'auto'</script>
+  <script>document.documentElement.dataset.theme=localStorage.getItem('themeChoice')||'dark'</script>
   <meta name="theme-color" content="#131618" id="theme-color">
   <meta name="description" content="Budai Bence, software developer in Budapest. C# and .NET backends, and the servers they run on.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Budai Bence, software developer">
   <meta property="og:description" content="I write backends, then I run them. C#, .NET, SQL Server, PowerShell and a homelab.">
   <meta property="og:url" content="https://itsmebencebudai.github.io/">
-  <meta property="og:image" content="https://avatars.githubusercontent.com/u/145671524?v=19">
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/145671524?v=20">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://itsmebencebudai.github.io/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
   <title>Budai Bence, software developer</title>
+  <link rel="preload" href="/assets/desk.png?v=20" as="image" fetchpriority="high">
+  <link rel="preload" href="/assets/clast.txt" as="fetch" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=19">
+  <link rel="stylesheet" href="/assets/site.css?v=20">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +47,7 @@
   </script>
 </head>
 <body>
-  <canvas id="ascii-bg" data-code="/assets/clast.txt" aria-hidden="true"></canvas>
+  <canvas id="ascii-bg" data-code="/assets/clast.txt" data-still="/assets/desk.png?v=20" aria-hidden="true"></canvas>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="bar">
@@ -221,11 +223,11 @@
     </div>
   </footer>
 
-  <script src="/assets/scenes.js?v=19"></script>
-  <script src="/assets/ascii.js?v=19"></script>
-  <script src="/assets/stack.js?v=19"></script>
-  <script src="/assets/work.js?v=19"></script>
-  <script src="/assets/core.js?v=19"></script>
-  <script src="/assets/site.js?v=19"></script>
+  <script src="/assets/scenes.js?v=20"></script>
+  <script src="/assets/ascii.js?v=20"></script>
+  <script src="/assets/stack.js?v=20"></script>
+  <script src="/assets/work.js?v=20"></script>
+  <script src="/assets/core.js?v=20"></script>
+  <script src="/assets/site.js?v=20"></script>
 </body>
 </html>

@@ -4,10 +4,9 @@
   const root = document.documentElement;
   const $ = id => document.getElementById(id);
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   /* ── theme ── */
-  const isDark = () => (root.dataset.theme === 'auto' || !root.dataset.theme ? systemDark.matches : root.dataset.theme === 'dark');
+  const isDark = () => root.dataset.theme !== 'light';
   const paintChrome = () => $('theme-color').setAttribute('content', isDark() ? '#131618' : '#a3acb5');
   let waving = false;
 
@@ -81,7 +80,7 @@
     if (waving) return;
     const apply = () => {
       root.dataset.theme = isDark() ? 'light' : 'dark';
-      localStorage.setItem('preferredTheme', root.dataset.theme);
+      localStorage.setItem('themeChoice', root.dataset.theme);
       paintChrome();
     };
     if (!document.startViewTransition || reduced.matches) { apply(); return; }
@@ -103,7 +102,6 @@
 
   window.site = { switchTheme };
   $('theme-toggle').addEventListener('click', switchTheme);
-  systemDark.addEventListener('change', paintChrome);
   $('year').textContent = new Date().getFullYear();
   paintChrome();
   if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js').catch(() => {}));
