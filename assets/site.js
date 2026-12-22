@@ -9,39 +9,39 @@
   /* ── language: English lives in the HTML, Hungarian here ── */
   const HU = {
     skip: 'Ugrás a tartalomhoz',
-    'nav.work': 'munkák', 'nav.agents': 'ágensek', 'nav.network': 'hálózat', 'nav.education': 'tanulmányok', 'nav.about': 'rólam', 'nav.contact': 'kapcsolat',
-    lede: 'Backendeket írok, aztán üzemeltetem is őket.',
-    sub: 'Budapesti szoftverfejlesztő vagyok. A munkanyelvem a C#, a türelmetlenségemé a PowerShell, és van egy homelabom arra, amit inkább otthon rontanék el.',
-    'cta.work': 'Munkáim', 'bg.pause': 'Háttér megállítása', 'bg.play': 'Háttér indítása',
-    'work.title': 'Válogatott munkák',
-    'clast.copy': 'Az utolsó parancsot másolja ki azzal a kimenettel együtt, amit tényleg láttál. Görgetés és kijelölés nélkül.',
-    'clast.open': 'Hogyan olvassa a transcriptet →',
+    'nav.work': 'projektek', 'nav.agents': 'AI', 'nav.network': 'hálózat', 'nav.education': 'tanulmányok', 'nav.about': 'rólam', 'nav.contact': 'kapcsolat',
+    lede: 'Backendet fejlesztek, és üzemeltetem is.',
+    sub: 'Budapesti szoftverfejlesztő vagyok. Főleg C#-ban dolgozom, az ismétlődő feladatokat PowerShell-lel automatizálom, kísérletezni pedig ott a homelabom.',
+    'cta.work': 'Projektjeim', 'bg.pause': 'Háttér megállítása', 'bg.play': 'Háttér indítása',
+    'work.title': 'Kiemelt projektek',
+    'clast.copy': 'Egy paranccsal vágólapra másolja az előző parancsot és a teljes kimenetét. Nem kell visszagörgetni, sem kijelölni.',
+    'clast.open': 'Így működik →',
     'work.all': 'Összes projekt',
     'systems.title': 'Belső rendszerek',
-    'systems.copy': 'API-k és admin felületek, a bejelentkezéstől az adatbázisig. A kód privát, a felépítése nem.',
-    'systems.open': 'Hogyan áll össze →',
-    'homelab.title': 'A homelab',
-    'homelab.copy': 'Itt valódiak a hibák, de csak nekem fájnak. A legjobb teszt egy áramszünet.',
+    'systems.copy': 'API-k és adminfelületek a bejelentkezéstől az adatbázisig. A forráskód nem nyilvános, de a felépítést megmutatom.',
+    'systems.open': 'Így épül fel →',
+    'homelab.title': 'Homelab',
+    'homelab.copy': 'Itt nyugodtan elronthatok bármit, mert csak én látom a kárát. Az igazi próba egy áramszünet.',
     'homelab.open': 'Mi fut rajta →',
-    'apps.title': 'Kis alkalmazások, amelyeket otthonra írtam', 'apps.note': 'A valódi alkalmazások alapján, szövegből rajzolva. Az adatok kitaláltak.',
-    'app.power': 'Gyűjti a fogyasztási adatokat, és szól, ha egy gép túl sokat fogyaszt.', 'app.scan': 'Végigpásztázza a hálózatot, és lerajzolja, amit talál.',
-    'app.wake': 'Hálózaton keresztül kapcsol be gépeket.', 'app.wake.do': 'Ébressz fel egyet', 'app.git': 'Git-repók böngészése és kezelése a böngészőben.',
+    'apps.title': 'Kisebb alkalmazások az otthoni hálózatomra', 'apps.note': 'A valódi alkalmazásaim ASCII-változatai, kitalált adatokkal.',
+    'app.power': 'Méri a gépek fogyasztását, és riaszt, ha valamelyik túl sokat fogyaszt.', 'app.scan': 'Feltérképezi a hálózatot, és kirajzolja a talált eszközöket.',
+    'app.wake': 'Hálózaton keresztül bekapcsolja a gépeket.', 'app.wake.do': 'Gép bekapcsolása', 'app.git': 'Git-repók kezelése böngészőből.',
     'e.title': 'Tanulmányok',
-    'e.uni.t': 'Óbudai Egyetem', 'e.uni': 'Neumann János Informatikai Kar. Üzemmérnök-informatikus BProf, folyamatban.',
-    'e.okj.t': 'BMSZC Bolyai János Technikum és Kollégium', 'e.okj': 'Szoftverfejlesztő és -tesztelő végzettség (OKJ).',
-    'e.sec.t': 'BMSZC Bolyai János Technikum és Kollégium', 'e.sec': 'Szakközépiskola, irodai informatikus végzettség.',
-    'cv.title': 'Önéletrajz PDF-ben', 'cv.open': 'Megnyitás', 'cv.save': 'Letöltés',
-    'about.title': 'Két ág, eddig merge conflict nélkül',
-    'g.main.t': 'HUN-REN, IT és szoftverfejlesztés', 'g.main': 'Webalkalmazások és API-k az első tábláktól a szerverig, amin futnak.',
-    'g.side.t': 'Este, saját szakállra', 'g.side': 'Helyi AI modellek, és MCP szerverek, amelyekkel egy ágens biztonságosan érhet valódi rendszerekhez.',
-    'ag.title': 'A Claude és a Codex gépel. Én döntök.',
-    'ag.copy': 'Mindkettőt kódoló ágensként használom. MCP-szervereken keresztül biztonságosan elérik a valódi rendszereket, így utána tudnak nézni a dolgoknak, és nem kell találgatniuk.',
-    'net.title': 'Azt is én rakom össze, amin fut',
-    'net.copy': 'Kubernetes és a körülötte lévő hálózat: útválasztás, DNS, távoli elérés. Ezt itt nyugodtan elronthatod.',
-    'net.kill': 'Egy pod törlése', 's.with': 'Társaim',
-    's.write': 'Írom', 's.store': 'Tárolom', 's.run': 'Futtatom', 's.ship': 'Kiadom',
-    'c.title': 'A munkám ott van, ahol olvasható',
-    'c.live': 'Legutóbb:', 'c.source': 'Az oldal forráskódja', 'c.log': 'Változásnapló'
+    'e.uni.t': 'Óbudai Egyetem', 'e.uni': 'Neumann János Informatikai Kar, üzemmérnök-informatikus alapképzés (BProf), folyamatban.',
+    'e.okj.t': 'BMSZC Bolyai János Technikum és Kollégium', 'e.okj': 'Szoftverfejlesztő és -tesztelő szakképesítés (OKJ).',
+    'e.sec.t': 'BMSZC Bolyai János Technikum és Kollégium', 'e.sec': 'Irodai informatikus szakképesítés.',
+    'cv.title': 'Önéletrajzom PDF-ben', 'cv.open': 'Megnyitás', 'cv.save': 'Letöltés',
+    'about.title': 'Két branch, eddig egyetlen merge conflict nélkül',
+    'g.main.t': 'HUN-REN, informatika és szoftverfejlesztés', 'g.main': 'Webalkalmazások és API-k fejlesztése az adatbázistól az éles szerverig.',
+    'g.side.t': 'Szabadidőmben', 'g.side': 'Helyi AI-modelleket futtatok, és MCP-szervereket fejlesztek, hogy az AI biztonságosan dolgozhasson valódi rendszerekkel.',
+    'ag.title': 'A Claude és a Codex írja, én döntök',
+    'ag.copy': 'Mindkettőt használom fejlesztéshez. MCP-szervereken keresztül biztonságosan hozzáférnek a valódi rendszerekhez, így nem találgatnak, hanem utánanéznek.',
+    'net.title': 'Az infrastruktúrát is én építem',
+    'net.copy': 'Kubernetes és a hozzá tartozó hálózat: routing, DNS, távoli elérés. Próbáld ki, mi történik, ha leáll egy pod.',
+    'net.kill': 'Pod törlése', 's.with': 'AI-eszközök',
+    's.write': 'Fejlesztés', 's.store': 'Adatbázis', 's.run': 'Üzemeltetés', 's.ship': 'Kiadás',
+    'c.title': 'A kódjaimat a GitHubon találod',
+    'c.live': 'Legutóbbi aktivitás:', 'c.source': 'Az oldal forráskódja', 'c.log': 'Változásnapló'
   };
   const nodes = Array.from(document.querySelectorAll('[data-i18n]'));
   const EN = Object.fromEntries(nodes.map(el => [el.dataset.i18n, el.innerHTML]));
@@ -53,10 +53,10 @@
       push: 'pushed to', create: 'created', release: 'released', other: 'was active in', offline: 'GitHub is not answering right now.'
     },
     hu: {
-      help: 'work  agents  network  education  cv  about  contact   ugrás oda\ntheme   hullám indítása\nlang    in English\nrain    időjárás-változás\npause   háttér megállítása\ngithub  a profilom',
-      hello: 'Írd be: help, vagy ugrálj az 1–6 gombokkal.', unknown: c => `${c}: nincs ilyen. Próbáld: help`,
-      wind: on => (on ? 'Jön a vihar.' : 'Már csak szemerkél.'), pause: p => (p ? 'Megállítva.' : 'Fut.'), sudo: 'Szép próbálkozás.', going: c => `cd ~/${c}`,
-      push: 'push ide:', create: 'létrehozva:', release: 'kiadva:', other: 'aktivitás itt:', offline: 'A GitHub most nem válaszol.'
+      help: 'work  agents  network  education  cv  about  contact   ugrás a részhez\ntheme   témaváltás\nlang    in English\nrain    vihar be/ki\npause   háttér megállítása\ngithub  GitHub-profilom',
+      hello: 'Írd be, hogy help, vagy használd az 1–6 billentyűket.', unknown: c => `${c}: ismeretlen parancs. Segítség: help`,
+      wind: on => (on ? 'Kitört a vihar.' : 'Elcsendesedett, csak szemerkél.'), pause: p => (p ? 'Háttér megállítva.' : 'Háttér elindítva.'), sudo: 'Szép próbálkozás.', going: c => `cd ~/${c}`,
+      push: 'push,', create: 'új repó vagy branch,', release: 'új kiadás,', other: 'aktivitás,', offline: 'A GitHub most nem érhető el.'
     }
   };
   let lang = 'en';

@@ -80,11 +80,11 @@
       panel('demo-b', 'your clipboard', clip.length ? clip.map((l, i) => [l, i ? '' : 't-hi']) : [['empty', 't-dim']], { cls: clip.length ? 't-ok' : 't-line' });
     };
     const typed = cmd => log.push([[PROMPT, 't-me'], [cmd, 't-hi']]);
-    const NONE = () => { log.push(['No complete previous command yet.', 't-warn']); say('Run a normal command first. clast has nothing to copy yet.', 'Előbb futtass egy rendes parancsot. A clast még nem tud mit másolni.'); };
+    const NONE = () => { log.push(['No complete previous command yet.', 't-warn']); say('Run a normal command first. clast has nothing to copy yet.', 'Előbb futtass egy másik parancsot, a clastnak még nincs mit kimásolnia.'); };
 
     each('[data-run]', b => b.addEventListener('click', () => {
       last = b.dataset.run; typed(last); log.push(...OUTPUT[last]); draw();
-      say('Now press clast.', 'Most nyomd meg a clast gombot.');
+      say('Now press clast.', 'Most kattints a clast gombra.');
     }));
     on('do-clast', async () => {
       typed('clast');
@@ -94,15 +94,15 @@
       try { await navigator.clipboard.writeText(text.join('\r\n')); } catch (_) { real = false; }
       clip = text;
       log.push(['Copied previous command + output to', 't-ok'], ['clipboard.', 't-ok']); draw();
-      if (real) say('It really is on your clipboard now. Paste it somewhere.', 'Tényleg a vágólapodon van. Illeszd be valahova.');
-      else say('Your browser blocked the clipboard, so this one is only a picture.', 'A böngésződ letiltotta a vágólapot, így ez most csak a képen látszik.');
+      if (real) say('It really is on your clipboard now. Paste it somewhere.', 'Tényleg a vágólapodra került. Illeszd be valahová!');
+      else say('Your browser blocked the clipboard, so this one is only a picture.', 'A böngésződ nem engedélyezte a vágólap használatát, ezért az eredmény csak itt látható.');
     });
     on('do-show', () => {
       typed('copylast-show');
       if (!last) NONE();
       else {
         log.push(['----- COPYLAST PREVIEW -----', 't-dim'], ...block().map(l => [l]), ['----------------------------', 't-dim']);
-        say('A preview. The clipboard stays as it was.', 'Előnézet. A vágólap nem változik.');
+        say('A preview. The clipboard stays as it was.', 'Ez csak előnézet, a vágólap tartalma nem változott.');
       }
       draw();
     });
@@ -128,10 +128,10 @@
   function systems() {
     const GATES = [['IIS + ARR', 'passes it on'], ['sign-in', 'who are you?'], ['role', 'are you allowed to?'], ['validation', 'does it make sense?'], ['SQL Server', 'saves the row']];
     const CASES = {
-      ok: { stop: 5, code: '201 Created', body: ['{', '  "id": 128,', '  "name": "spare laptop"', '}'], en: 'Every check passed, so the row is saved.', hu: 'Minden ellenőrzésen átment, a sor bekerült.' },
-      token: { stop: 1, code: '401 Unauthorized', body: ['The token has expired.'], en: 'Stopped at sign-in. The application never saw it.', hu: 'A bejelentkezésnél megállt. Az alkalmazás nem is látta.' },
-      role: { stop: 2, code: '403 Forbidden', body: ['This needs the editor role.'], en: 'Known user, wrong role.', hu: 'Ismert felhasználó, rossz szerepkör.' },
-      input: { stop: 3, code: '400 Bad Request', body: ['{', '  "name": "is required"', '}'], en: 'The answer says what is wrong, and the database stays clean.', hu: 'A válasz megmondja, mi a baj, az adatbázis pedig tiszta marad.' }
+      ok: { stop: 5, code: '201 Created', body: ['{', '  "id": 128,', '  "name": "spare laptop"', '}'], en: 'Every check passed, so the row is saved.', hu: 'Minden ellenőrzésen átment, az adat bekerült az adatbázisba.' },
+      token: { stop: 1, code: '401 Unauthorized', body: ['The token has expired.'], en: 'Stopped at sign-in. The application never saw it.', hu: 'Már a bejelentkezésnél elakadt, az alkalmazásig el sem jutott.' },
+      role: { stop: 2, code: '403 Forbidden', body: ['This needs the editor role.'], en: 'Known user, wrong role.', hu: 'A felhasználó be van jelentkezve, de ehhez nincs jogosultsága.' },
+      input: { stop: 3, code: '400 Bad Request', body: ['{', '  "name": "is required"', '}'], en: 'The answer says what is wrong, and the database stays clean.', hu: 'A válaszból kiderül, mi hiányzik, és hibás adat nem kerül az adatbázisba.' }
     };
     function draw(at, test, answered) {
       const s = sheet(48, 19);
@@ -164,13 +164,13 @@
       if (f >= 64 && f < 100) return;
       f = reduced ? 95 : 64; goal = 95; seen = 0;
       log.push([''], ['power cut', 't-me'], ['everything is down', 't-me']);
-      say('Dark. Nothing answers until the power is back.', 'Sötét van. Semmi nem válaszol, amíg vissza nem jön az áram.');
+      say('Dark. Nothing answers until the power is back.', 'Áramszünet. Amíg nincs áram, semmi sem érhető el.');
       draw();
     }
     function restore() {
-      if (goal !== 95) { say('The power is already on.', 'Már van áram.'); return; }
+      if (goal !== 95) { say('The power is already on.', 'Jelenleg is van áram.'); return; }
       f = 100; goal = 162; log.push(['power is back', 't-ok']);
-      say('Names first, then the apps that need them.', 'Előbb a névfeloldás, aztán az alkalmazások, amelyeknek kell.');
+      say('Names first, then the apps that need them.', 'Először a DNS indul el, utána a rá épülő szolgáltatások.');
       if (reduced) { while (f < goal) advance(); f = goal = 10; }
       draw();
     }

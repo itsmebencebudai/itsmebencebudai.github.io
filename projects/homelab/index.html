@@ -12,39 +12,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/site.css?v=18">
-  <link rel="stylesheet" href="/assets/projects.css?v=18">
+  <link rel="stylesheet" href="/assets/site.css?v=19">
+  <link rel="stylesheet" href="/assets/projects.css?v=19">
 </head>
 <body class="page" data-page="homelab">
   <a class="skip" href="#main" data-hu="Ugrás a tartalomhoz">Skip to content</a>
   <header class="bar">
     <a class="me" href="/">bence</a>
-    <nav class="tabs" aria-label="Projects"><a href="/projects/"><i>1</i><span data-hu="mind">all</span></a><a href="/projects/clast/"><i>2</i><span>clast</span></a><a href="/projects/systems/"><i>3</i><span>systems</span></a><a href="/projects/homelab/" class="active" aria-current="page"><i>4</i><span>homelab</span></a></nav>
+    <nav class="tabs" aria-label="Projects"><a href="/projects/"><i>1</i><span data-hu="összes">all</span></a><a href="/projects/clast/"><i>2</i><span>clast</span></a><a href="/projects/systems/"><i>3</i><span>systems</span></a><a href="/projects/homelab/" class="active" aria-current="page"><i>4</i><span>homelab</span></a></nav>
     <div class="right"><button id="lang-toggle" type="button" aria-label="English / Magyar">HU</button><button id="theme-toggle" type="button" aria-label="Theme"><span class="sun" aria-hidden="true"></span></button></div>
   </header>
   <main id="main" class="wrap">
-    <h1 data-hu="A homelab">The homelab</h1>
-    <p class="lede" data-hu="Saját szerverek otthon. Le is kapcsolhatod őket.">My own servers at home. You can switch them off.</p>
+    <h1 data-hu="Homelab">The homelab</h1>
+    <p class="lede" data-hu="A saját szervereim otthon. Itt le is kapcsolhatod őket.">My own servers at home. You can switch them off.</p>
     <p class="facts"><span>Windows Server</span><span>Raspberry Pi</span><span>Docker</span><span>Tailscale</span></p>
     <div class="stage" style="view-transition-name:project-homelab">
       <div class="screens" aria-hidden="true"><pre><code id="demo-a"></code></pre><pre><code id="demo-b"></code></pre></div>
-      <div class="controls"><button class="key go" type="button" id="do-cut" data-hu="Áram le">Cut the power</button><button class="key" type="button" id="do-restore" data-hu="Áram vissza">Power back on</button><p id="say" role="status" data-hu="Minden fut. Egyelőre.">Everything is up. For now.</p></div>
+      <div class="controls"><button class="key go" type="button" id="do-cut" data-hu="Áram lekapcsolása">Cut the power</button><button class="key" type="button" id="do-restore" data-hu="Áram visszakapcsolása">Power back on</button><p id="say" role="status" data-hu="Minden működik. Egyelőre.">Everything is up. For now.</p></div>
     </div>
     <section class="pair">
-      <div class="side"><h2 data-hu="A reklámok a bejáratnál elakadnak">Ads stop at the front door</h2><p data-hu="Minden eszköz a Pi-hole-t kérdezi, hol van egy név. A reklámszerverekre az a válasz, hogy sehol.">Every device asks Pi-hole where a name lives. For ad servers, the answer is nowhere.</p><div class="keys"><button class="key" type="button" data-name="github.com">github.com</button><button class="key" type="button" data-name="doubleclick.net">doubleclick.net</button><button class="key" type="button" data-name="nas.home">nas.home</button></div></div>
+      <div class="side"><h2 data-hu="Reklámszűrés az egész hálózaton">Ads stop at the front door</h2><p data-hu="A hálózat minden eszköze a Pi-hole-t használja DNS-szerverként, az pedig a reklámszerverek címét egyszerűen nem adja ki.">Every device asks Pi-hole where a name lives. For ad servers, the answer is nowhere.</p><div class="keys"><button class="key" type="button" data-name="github.com">github.com</button><button class="key" type="button" data-name="doubleclick.net">doubleclick.net</button><button class="key" type="button" data-name="nas.home">nas.home</button></div></div>
       <pre class="screen" aria-hidden="true"><code id="dns"></code></pre>
     </section>
     <section>
       <h2 data-hu="Mi fut rajta">What runs on it</h2>
-      <dl class="table"><div><dt data-hu="Nevek">Names</dt><dd>Pi-hole</dd></div><div><dt data-hu="Fájlok">Files</dt><dd>Nextcloud</dd></div><div><dt data-hu="Konténerek">Containers</dt><dd>Docker</dd></div><div><dt data-hu="Webalkalmazások">Web apps</dt><dd data-hu="IIS, Windows Serveren">IIS on Windows Server</dd></div><div><dt data-hu="Távoli elérés">Remote access</dt><dd>Tailscale</dd></div></dl>
-      <p class="keys"><a class="key" href="/#apps" data-hu="Alkalmazások, amelyeket hozzá írtam">Apps I built for it</a></p>
+      <dl class="table"><div><dt data-hu="DNS">Names</dt><dd>Pi-hole</dd></div><div><dt data-hu="Fájlok">Files</dt><dd>Nextcloud</dd></div><div><dt data-hu="Konténerek">Containers</dt><dd>Docker</dd></div><div><dt data-hu="Webalkalmazások">Web apps</dt><dd data-hu="IIS Windows Serveren">IIS on Windows Server</dd></div><div><dt data-hu="Távoli elérés">Remote access</dt><dd>Tailscale</dd></div></dl>
+      <p class="keys"><a class="key" href="/#apps" data-hu="Saját alkalmazásaim hozzá">Apps I built for it</a></p>
     </section>
     <a class="next" href="/projects/clast/"><span data-hu="Következő projekt">Next project</span><b data-hu="CopyLast / clast →">CopyLast / clast →</b></a>
   </main>
   <footer><div class="wrap"><span>© <span id="year"></span> Budai Bence</span><a href="/changelog/" data-hu="Változásnapló">Changelog</a><a href="/#work" data-hu="Vissza a főoldalra">Back to the home page</a></div></footer>
-  <script src="/assets/stack.js?v=18"></script>
-  <script src="/assets/work.js?v=18"></script>
-  <script src="/assets/core.js?v=18"></script>
-  <script src="/assets/projects.js?v=18"></script>
+  <script src="/assets/stack.js?v=19"></script>
+  <script src="/assets/work.js?v=19"></script>
+  <script src="/assets/core.js?v=19"></script>
+  <script src="/assets/projects.js?v=19"></script>
 </body>
 </html>
